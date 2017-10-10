@@ -1,0 +1,8 @@
+1. Update the version number in `VERSION.txt` at the top level of the repo
+1. Update `NEWS.md` at the top level of the repo
+1. Update `README.md` at the top level of the repo
+1. Update `AUTHORS.md`, if appropriate, at the top level of the repo
+1. Update [src/front-ends/standalone/testsuite-ui/CHANGES.md](https://github.com/sbmlteam/sbml-test-suite/blob/develop/src/front-ends/standalone/testsuite-ui/CHANGES.md). This summary of changes is used in the binary installer,  and is displayed in the read me/release notes part of the installer. This has to be edited manually and kept relatively short because of the small window in which the text is displayed in the installer.
+1. Update [src/front-ends/standalone/testsuite-ui/README.md](https://github.com/sbmlteam/sbml-test-suite/blob/develop/src/front-ends/standalone/testsuite-ui/README.md)
+
+1. Commit all changes to branch `master`.  Remember to reference GitHub issues if they are fixed, and use the [special keywords understood by GitHub](https://help.github.com/articles/closing-issues-using-keywords/) to help close issues if appropriate.
