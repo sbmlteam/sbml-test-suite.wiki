@@ -11,8 +11,13 @@ Installers for macOS
 
 In a terminal shell, perform the following steps:
 
-1. `cd src/test-runner/testsuite-ui`
-2. `ant dist`
+```csh
+cd src/test-runner/testsuite-ui
+ant clean
+ant dist
+```
+
+This should result in an application file and a `.pkg` installer in the subdirectory `dist`.
 
 Installers for Linux
 --------------------
