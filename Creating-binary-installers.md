@@ -4,7 +4,7 @@ A necessary separate first step is to create a distribution archive of the seman
 ```csh
 make semantic-cases-dist
 ```
-Note the step above can take an extremely long time the first time you perform this in your local copy, but on subsequent occasions, it should be much faster because most files will not have changed.  Once the `make` command is done, it should result in a file named `sbml-semantic-test-cases-YYYY-MM-DD.zip` at the top level of the repository.
+Note the step above can take an extremely long time the first time you perform this in your local copy, but on subsequent occasions it should be much faster because most files will not have changed.  Once the `make` command is done, it should result in a file named `sbml-semantic-test-cases-YYYY-MM-DD.zip` at the top level of the repository.
 
 Installers for macOS
 --------------------
