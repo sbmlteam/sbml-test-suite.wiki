@@ -1,0 +1,10 @@
+This page describes how to create binary installers of the SBML Test Runner for different operating systems
+
+A necessary separate first step is to create a distribution archive of the semantic test cases.  To do this, go to the top level of your local clone of the SBML Test Suite repository, and execute the following command:
+```csh
+make semantic-cases-dist
+```
+Note the step above can take an extremely long time the first time you perform this in your local copy, but on subsequent occasions, it should be much faster because most files will not have changed.  Once the `make` command is done, it should result in a file named `sbml-semantic-test-cases-YYYY-MM-DD.zip` at the top level of the repository.
+
+Installers for macOS
+Installers for Linux
