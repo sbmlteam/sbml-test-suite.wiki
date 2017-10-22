@@ -27,3 +27,5 @@ cd src/test-runner/testsuite-ui
 ant clean
 ant dist
 ```
+
+This should result in two installer programs in the subdirectory `dist`, with names similar to `SBMLTestRunner-3.3.0-beta4-linux-x64-installer.run`.
