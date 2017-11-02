@@ -33,3 +33,21 @@ ant dist
 ```
 
 This should result in two installer programs in the subdirectory `dist`, with names similar to `SBMLTestRunner-3.3.0-beta4-linux-x64-installer.run`.
+
+Installers for Windows
+----------------------
+
+Building the Windows installers is currently complicated by the need to generate some files on a Mac.
+
+First, **on a Mac**, perform the following steps in a terminal shell:
+```
+ant clean
+ant misc-files
+ant html-files
+ant changes-file-rtf
+```
+
+Then, **on a Windows machine**, perform the following steps in a command shell:
+```
+ant dist
+```
