@@ -37,7 +37,7 @@ This should result in two installer programs in the subdirectory `dist`, with na
 Installers for Windows
 ----------------------
 
-Building the Windows installers is currently complicated by the need to generate some files on a Mac.
+Building the Windows installers is currently complicated by the need to generate some files on a Mac.  Consequently, building Windows installers is best done using virtual machines and in a setting where the virtual machines can access each other's file systems.
 
 First, **on a Mac**, perform the following steps in a terminal shell:
 ```
