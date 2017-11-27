@@ -3,8 +3,8 @@ The following is the process followed for doing a new release of the SBML Test R
 1. Update the version number in `VERSION.txt` at the top level of the repo
 1. Update `NEWS.md` at the top level of the repo
 1. Update `README.md` at the top level of the repo
-  - Change the version number embedded in the shields.io link near the top
-  - Update the text of the file as necessary
+    - Change the version number embedded in the shields.io link near the top
+    - Update the text of the file as necessary
 1. Update `AUTHORS.md`, if appropriate, at the top level of the repo
 1. Update [src/front-ends/standalone/testsuite-ui/CHANGES.md](https://github.com/sbmlteam/sbml-test-suite/blob/develop/src/front-ends/standalone/testsuite-ui/CHANGES.md). This summary of changes is used in the binary installer,  and is displayed in the read me/release notes part of the installer. This has to be edited manually and kept relatively short because of the small window in which the text is displayed in the installer.
 1. Update [src/front-ends/standalone/testsuite-ui/README.md](https://github.com/sbmlteam/sbml-test-suite/blob/develop/src/front-ends/standalone/testsuite-ui/README.md)
