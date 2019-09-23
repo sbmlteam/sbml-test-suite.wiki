@@ -47,7 +47,7 @@ The definition of a wrapper also includes 3 options, which can be seen in the im
 
 In some operating system environments, when you start the SBML Test Runner application by (e.g.) double-clicking its icon in your GUI file viewer, the Test Runner process will _not_ have the same environment as what you get in a terminal shell: it will instead have a very basic environment with different values for environment variables such as `PATH`.  Consequently, when the Test Runner invokes a wrapper as a subprocess, **the wrapper will execute in a different process environment than what it would have if run manually in a terminal shell**. 
 
-If your application is completely self-contained, such as a statically-linked binary, then this may not matter.  On the other hand, if your wrapper or your application is something that requires things from the user's unique environment (for example, a Python script that loads packages the user has installed in their own Python library path), then it will likely fail to work as expected.  The difference in environments is the root cause of many problems in writing wrappers and getting them to work properly.
+If your application is completely self-contained, such as a statically-linked binary, then this may not matter.  On the other hand, if your wrapper or your application is something that requires things from the user's unique environment (for example, a Python script that loads packages the user has installed in their own Python library path), then it will likely fail to work as expected.
 
 On Unix-like systems (macOS, Linux), one solution is to write a Bourne shell script that explicitly loads the user's normal initialization files before proceeding.  Here are the first few lines of such a script:
 
