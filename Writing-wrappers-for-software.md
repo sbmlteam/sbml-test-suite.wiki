@@ -43,5 +43,37 @@ The definition of a wrapper also includes 3 options, which can be seen in the im
 
 * _Wrapper can be run in parallel_: The Runner can execute tasks in parallel, but it must be informed whether multiple instances of a wrapper or application can be invoked simultaneously.  Use this flag to indicate that multiple copies of the wrapper can be started simultaneously.  **Do not enable this option if the wrapper (or application) writes to the same file (e.g., a single log file), locks a single resource, or does something else that would result in non-deterministic behavior if multiple copies of the wrapper or application are started simultaneously.**  If you use a shell script, also make sure that the script does not return before the application you're testing returns a result.  (In other words, **do not have the shell script start the application as a background process**; make sure the script terminates only when the application itself terminates.)
 
+## Important tips for writing wrappers
+
+In some operating system environments, when you start the SBML Test Runner application by (e.g.) double-clicking its icon in your GUI file viewer, the Test Runner process will _not_ have the same environment as what you get in a terminal shell: it will instead have a very basic environment with different values for environment variables such as `PATH`.  Consequently, when the Test Runner invokes a wrapper, it **the wrapper will execute in a different environment than what it would have if run manually in a terminal shell**. 
+
+If your application is completely self-contained, such as a statically-linked binary, then this may not matter.  On the other hand, if your wrapper or your application is something that requires things from the user's unique environment (for example, a Python script that loads packages the user has installed in their own Python library path), then it will likely fail to work as expected.  The difference in environments is the root cause of many problems in writing wrappers and getting them to work properly.
+
+On Unix-like systems (macOS, Linux), one solution is to write a Bourne shell script that explicitly loads the user's normal initialization files before proceeding.  Here are the first few lines of such a script:
+
+```sh
+#!/bin/sh
+
+# On MacOS and possibly other OSes, a non-login /bin/sh does not read the
+# user's .profile, which means this script will not get the user's environment
+# when it is run by SBML Test Runner and, consequently, will probably fail to
+# work as expected.  The following few lines try to compensate by at least
+# reading ~/.profile or ~/.bash_profile, as appropriate.
+if [ ! -n "$BASH" ]; then
+    if [ -f $HOME/.bash_profile ]; then
+        . $HOME/.bash_profile
+    fi
+else
+    if [ -f $HOME/.profile ]; then
+        . $HOME/.profile
+    fi
+fi
+
+# .... rest of the wrapper
+```
+
+
+
+## Tips for debugging wrappers
 
 
