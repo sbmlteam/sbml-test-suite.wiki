@@ -72,13 +72,14 @@ fi
 # .... rest of the wrapper
 ```
 
-If you wish to write the wrapper in Python instead, you will face another problem: the possibility that the default process environment of the Test Runner is unable to find the desired copy of Python.  For example, on some systems,  `/usr/bin/python` is Python 2, and Python 3 is elsewhere such as `/usr/local/bin` or `/opt/local/bin`, but a basic non-user non-login process may not have those directories in its `$PATH`.  Consequently, writing a generic hash-bang line for your Python script may be difficult.  A solution to this problem is to employ [a trick of syntax that works in both Bournce/Bash shells and Python](http://softwareswirl.blogspot.com/2011/06/starting-python-script-intelligently.html).  The following code illustrates this for the case of running the script in Python 3 after loading the user's normal shell environment configuration files (as was done in the example above):
+If you wish to write the wrapper in Python instead, you will face another problem: the possibility that the default process environment of the Test Runner is unable to find the desired copy of Python.  For example, on some systems,  `/usr/bin/python` is Python 2, and Python 3 is elsewhere such as `/usr/local/bin` or `/opt/local/bin`, but a basic non-user non-login process may not have those directories in its `$PATH`.  Consequently, writing a generic hash-bang line for your Python script may be difficult.  A solution to this problem is to employ [a trick of syntax that works in both Bournce/Bash shells and Python](http://softwareswirl.blogspot.com/2011/06/starting-python-script-intelligently.html).  The following polyglot script illustrates this for the case of running the script in Python 3 after loading the user's normal shell environment configuration files (as was done in the example above):
 
 ```sh
 #!/bin/sh
 # When this file is executed initially, Bourne shell will executed the lines
 # below and exec Python on this whole file.  Python will then ignore the 
 # following lines because, to Python, the following is just a quoted string.
+
 ''':'
 # On MacOS and possibly other OSes, a non-login /bin/sh does not read the
 # user's .profile, which means this script will not get the user's environment
@@ -104,6 +105,7 @@ fi
 '''
 
 # The rest of this file should contain the desired Python code.
+
 ```
 
 
