@@ -72,10 +72,36 @@ fi
 # .... rest of the wrapper
 ```
 
-If you wish to write the wrapper in Python instead, you will face another problem: the possibility that the default process environment of the Test Runner is unable to find the desired copy of Python.  For example, on some systems,  `/usr/bin/python` is Python 2, and Python 3 is elsewhere such as `/usr/local/bin` or `/opt/local/bin`, but a basic non-user non-login process may not have those directories in its `$PATH`.  Consequently, if the first line of your Python-based wrapper starts off with `#!/usr/local/bin/python3` or even `#!/usr/bin/env python3`, it will fail.
+If you wish to write the wrapper in Python instead, you will face another problem: the possibility that the default process environment of the Test Runner is unable to find the desired copy of Python.  For example, on some systems,  `/usr/bin/python` is Python 2, and Python 3 is elsewhere such as `/usr/local/bin` or `/opt/local/bin`, but a basic non-user non-login process may not have those directories in its `$PATH`.  Consequently, writing a generic hash-bang line for your Python script may be difficult.  A solution to this problem is to employ [a trick of syntax that works in both Bournce/Bash shells and Python](http://softwareswirl.blogspot.com/2011/06/starting-python-script-intelligently.html).  The following code illustrates this for the case of running the script in Python 3 after loading the user's normal shell environment configuration files (as was done in the example above):
+
+```sh
+#!/bin/sh
+''':'
+# On MacOS and possibly other OSes, a non-login /bin/sh does not read the
+# user's .profile, which means this script will not get the user's environment
+# when it is run by SBML Test Runner and, consequently, will probably fail to
+# work as expected.  The following few lines try to compensate by at least
+# reading ~/.profile or ~/.bash_profile, as appropriate.
+if [ ! -n "$BASH" ]; then
+    if [ -f $HOME/.bash_profile ]; then
+        . $HOME/.bash_profile
+    fi
+else
+    if [ -f $HOME/.profile ]; then
+        . $HOME/.profile
+    fi
+fi
+
+# Now start Python on this file.
+if type python3 >/dev/null 2>/dev/null; then
+  exec python3 "$0" "$@"
+else
+  exec python "$0" "$@"
+fi
+'''
+```
 
 
 
 ## Tips for debugging wrappers
-
 
