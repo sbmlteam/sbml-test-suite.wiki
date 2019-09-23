@@ -76,6 +76,9 @@ If you wish to write the wrapper in Python instead, you will face another proble
 
 ```sh
 #!/bin/sh
+# When this file is executed initially, Bourne shell will executed the lines
+# below and exec Python on this whole file.  Python will then ignore the 
+# following lines because, to Python, the following is just a quoted string.
 ''':'
 # On MacOS and possibly other OSes, a non-login /bin/sh does not read the
 # user's .profile, which means this script will not get the user's environment
@@ -99,9 +102,10 @@ else
   exec python "$0" "$@"
 fi
 '''
+
+# The rest of this file should contain the desired Python code.
 ```
 
 
 
 ## Tips for debugging wrappers
-
