@@ -72,6 +72,8 @@ fi
 # .... rest of the wrapper
 ```
 
+If you wish to write the wrapper in Python instead, you will face another problem: the possibility that the default process environment of the Test Runner is unable to find the desired copy of Python.  For example, on some systems,  `/usr/bin/python` is Python 2, and Python 3 is elsewhere such as `/usr/local/bin` or `/opt/local/bin`, but a basic non-user non-login process may not have those directories in `$PATH`.  Consequently, if your Python-based wrapper starts off with `#!/usr/local/bin/python3` or even `#!/usr/bin/env python3`, it will fail.
+
 
 
 ## Tips for debugging wrappers
