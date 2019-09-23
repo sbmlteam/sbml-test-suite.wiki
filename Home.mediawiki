@@ -1,3 +1,7 @@
+User's pages:
+
+* [[Writing wrappers for software|Writing wrappers for software]]: tips for writing wrappers
+
 Developer's pages:
 
 * [[Pre-release procedure|Pre-release procedure]]: steps before proceeding with a release
