@@ -110,17 +110,16 @@ fi
 
 ## Tips for debugging wrappers
 
-When developing a wrapper for a simulation library or application, it is useful to provide an option for the wrapper echo everything it is doing before it does it.  If the wrapper is written as a shell script, then adding a suitable option to the top of the script file is one easy approach.  For example, in Bourne shell, you would put the following as the first line of the wrapper:
-
-```sh
-#!/bin/sh -x
-```
-
-For other kinds of wrappers such as those written in Python, the use of print statements (perhaps triggered by a command-line flag) would help see what the wrapper is doing.  To pass the option, simply add it to the "Arguments to wrapper" field in the wrapper configuration panel (see above).
-
 The SBML Test Runner provides a way to see the output from running a wrapper.  It is the option **View Process Output** in the **Test** menu.  Click on the number of a test case in the left-hand column of the main window, run the test, and then invoke the menu item:
 
 <p align="center">
 <img width="25%" src="https://github.com/sbmlteam/sbml-test-suite/blob/screenshots/dev/screenshots/high-res/view-process-output-menu-item.png">
 </p>
 
+To make use of this, the wrapper has to produce some diagnostic output in addition to doing the work of running the test case and saving the simulation output.  Typically, one proceeds by adding a debugging option to the wrapper such that if the wrapper is executed with the debugging option turn on, the wrapper prints some pertinent information (whatever that may be for a given wrapper) while it is running.  To pass the option to the wrapper to enable debugging, simply add the relevant command-line flag to the "Arguments to wrapper" field in the wrapper configuration panel (see above).  For example, suppose you write your wrapper to accept an optional `-d` flag on the command-line.  Then you might configure the wrapper's "Arguments to wrapper" field with the line `-d %d %n %o %l %v` instead of simply `%d %n %o %l %v`.
+
+If the wrapper is written as a shell script, then the absolute simplest way to debug it is to add the relevant option to print everything the shell is doing.  For example, in Bourne shell, you would put the following as the first line of the wrapper:
+
+```sh
+#!/bin/sh -x
+```
