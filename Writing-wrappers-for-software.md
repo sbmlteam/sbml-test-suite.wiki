@@ -108,6 +108,15 @@ fi
 
 ```
 
-
-
 ## Tips for debugging wrappers
+
+When developing a wrapper for a simulation library or application, it is useful to provide an option for the wrapper echo everything it is doing before it does it.  If the wrapper is written as a shell script, then adding a suitable option to the top of the script file is one easy approach.  For example, in Bourne shell, you would put the following as the first line of the wrapper:
+
+```sh
+#!/bin/sh -x
+```
+
+For other kinds of wrappers such as those written in Python, the use of print statements (perhaps triggered by a command-line flag) would help see what the wrapper is doing.  To pass the option, simply add it to the "Arguments to wrapper" field in the wrapper configuration panel (see above).
+
+The SBML Test Runner provides a way to see the output from running a wrapper.  It is the option **View Process Output** in the **Test** menu.
+
