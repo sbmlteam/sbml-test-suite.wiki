@@ -117,9 +117,3 @@ The SBML Test Runner provides a way to see the output from running a wrapper.  I
 </p>
 
 To make use of this, the wrapper has to produce some diagnostic output in addition to doing the work of running the test case and saving the simulation output.  Typically, one proceeds by writing the wrapper in such a way that it accepts an optional debugging flag, such that if the wrapper is executed with the debugging option turned on, it prints some pertinent information (whatever that may be for a given wrapper) while it is running.  To pass the option to the wrapper to enable debugging, simply add the relevant command-line flag to the "Arguments to wrapper" field in the wrapper configuration panel (see above).  For example, suppose you write your wrapper to accept an optional `-d` flag on the command-line.  Then you might configure the wrapper's "Arguments to wrapper" field with the line `-d %d %n %o %l %v` instead of simply `%d %n %o %l %v`.
-
-If the wrapper is written as a shell script, then the absolute simplest way to debug it is to add the relevant option to print everything the shell is doing.  For example, in Bourne shell, you would put the following as the first line of the wrapper:
-
-```sh
-#!/bin/sh -x
-```
