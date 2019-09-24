@@ -120,3 +120,4 @@ For other kinds of wrappers such as those written in Python, the use of print st
 
 The SBML Test Runner provides a way to see the output from running a wrapper.  It is the option **View Process Output** in the **Test** menu.
 
+![](https://github.com/sbmlteam/sbml-test-suite/blob/screenshots/dev/screenshots/high-res/view-process-output-menu-item.png)
