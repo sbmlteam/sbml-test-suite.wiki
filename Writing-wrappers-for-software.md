@@ -1,4 +1,4 @@
-The SBML Test Runner is designed to run target software (which can be, for example, a simulation library) and pass it command-line arguments to indicate the test cases that the software should run. Since individual software tools are rarely designed to accept exactly the same command-line arguments as the SBML Test Suite provides, it is usually necessary to write some kind of interface program or _wrapper_ to act as an intermediary between the SBML Test Suite and the software being tested. The SBML Test Runner will invoke the application wrapper with specific arguments for each test case, and the wrapper's job is to invoke the to-be-tested application in whatever way is necessary to make things work for that application.  The wrapper is responsible for making the application read an SBML file for a given test case, simulate the SBML model with certain simulation settings, and write an output file containing the numerical results of the simulation in a comma-separated value (CSV) format.
+The SBML Test Runner is designed to run target software (which can be, for example, a simulation library) and pass it command-line arguments to indicate the test cases that the software should run. Since individual software tools are rarely designed to accept the same command-line arguments as the SBML Test Suite provides, it is usually necessary to write some kind of interface program or _wrapper_ to act as an intermediary between the SBML Test Suite and the software being tested. The SBML Test Runner will invoke the application wrapper with specific arguments for each test case, and the wrapper's job is to invoke the to-be-tested application in whatever way is necessary to make things work for that application.  The wrapper is responsible for making the application read an SBML file for a given test case, simulate the SBML model with specific simulation settings, and write an output file containing the numerical results of the simulation in a comma-separated value (CSV) format.
 
 ## Configuring the SBML Test Suite to use a new application wrapper
 
@@ -8,11 +8,11 @@ When you first start the Runner, you will not have any wrapper configurations de
 
 Each configuration has:
 
-1. A name.
-2. The path to the wrapper program on your computer.
-3. The path to a directory where the Test Runner will find the application's output after running a test case.
-4. A list of test components or test tags that the application is known to be unable to understand.
-5. Command-line arguments that should be passed to the wrapper.
+1. A name
+2. The path to the wrapper program on your computer
+3. The path to a directory where the Test Runner will find the application's output after running a test case
+4. A list of test components or test tags that the application is known to be unable to understand
+5. Command-line arguments that should be passed to the wrapper
 
 The SBML Test Runner provides you with the ability to specify a complete command line invoking the wrapper.  In the command-line arguments given to the wrapper, the following substitution codes can be used.  Their values will be substituted each time the wrapper is invoked:
 
@@ -22,34 +22,34 @@ The SBML Test Runner provides you with the ability to specify a complete command
 * `%l` = the SBML Level of the test case
 * `%v` = the Version of SBML within the SBML Level of the test case
 
-The specific values will be set by the SBML Test Runner itself; they are not under user control.  However, the _order_ in which the arguments are handed to the wrapper is under your control, simply by writing the arguments in the desired order in the _Arguments to wrapper_ field.  You could also omit some of the arguments if they are unnecessary for your particular wrapper.
+The SBML Test Runner will set the specific values; they are not under user control.  However, the _order_ in which the arguments are handed to the wrapper is under your control, by writing the arguments in the desired order in the _Arguments to wrapper_ field.  You could also omit some of the arguments if they are unnecessary for your particular wrapper.
 
 
-Each test case consists of an SBML file and a settings file. The files are located in the directory named `%d/%n`.  The directory indicated by `%d` will contain a large number of subdirectories named after the test case number (i.e., `00001`, `00002`, `00003`, etc. &ndash; these are the values that `%n` will taken on).  Inside each of these numbered directories, there will be multiple SBML files (for different SBML Level/Version combinations), a settings file (named `%n-settings.txt`), and other files.
+Each test case consists of an SBML file and a settings file. The files are located in the directory named `%d/%n`.  The directory indicated by `%d` will contain a large number of subdirectories named after the test case number (i.e., `00001`, `00002`, `00003`, etc. &ndash; these are the values that `%n` will take on).  Inside each of these numbered directories, there will be multiple SBML files (for different SBML Level/Version combinations), a settings file (named `%n-settings.txt`), and other files.
 
 You will need to create a wrapper such that it performs the following steps:
 
 1. Extracts the relevant simulation run settings from the file `%d/%n/%n-settings.txt`.  These settings include the starting time of the simulation, the duration of the simulation, the variables whose values should appear in the output, the number of output steps to record in the output, and the tolerances to use.
 
-2. Tells the to-be-tested application to (i) read an SBML file named `%d/%n/%n-sbml-lXvY.xml`, where _X_ is the SBML Level and _Y_ is the Version within the Level, (ii) execute a simulation with the settings determined in step (1), and (iii) write the output as a file named `%o/%n.csv`.  The command line arguments to be handed to the application depend on the application itself.
+2. Tells the to-be-tested application to (i) read an SBML file named `%d/%n/%n-sbml-lXvY.xml`, where _X_ is the SBML Level, and _Y_ is the Version within the Level, (ii) execute a simulation with the settings determined in step (1), and (iii) write the output as a file named `%o/%n.csv`.  The command-line arguments to be handed to the software depend on the software itself.
 
 You can define multiple wrappers, but only one will be executed during any given test run.  (You will be able to choose the wrapper from a pull-down menu in the main window of the SBML Test Runner.)
 
-The definition of a wrapper also includes 3 options, which can be seen in the image above:
+The definition of a wrapper also includes three options, which can be seen in the image above:
 
 * _Pseudo-wrapper to view test cases only_: When set, this option defines a wrapper as non-executable and disables some of the fields in the preferences panel.  Use this option to define a wrapper for viewing existing results (e.g., results created in some other fashion than through the SBML Test Runner).  The wrapper definition allows you to define the directory where the results will be found, as well as unsupported tags, but not program path or arguments.
 
 * _Wrapper can handle any SBML Level/Version_: Some applications may not be able to accept any SBML Level and Version.
 
-* _Wrapper can be run in parallel_: The Runner can execute tasks in parallel, but it must be informed whether multiple instances of a wrapper or application can be invoked simultaneously.  Use this flag to indicate that multiple copies of the wrapper can be started simultaneously.  **Do not enable this option if the wrapper (or application) writes to the same file (e.g., a single log file), locks a single resource, or does something else that would result in non-deterministic behavior if multiple copies of the wrapper or application are started simultaneously.**  If you use a shell script, also make sure that the script does not return before the application you're testing returns a result.  (In other words, **do not have the shell script start the application as a background process**; make sure the script terminates only when the application itself terminates.)
+* _Wrapper can be run in parallel_: The Runner can execute tasks in parallel, but it must be informed whether multiple instances of a wrapper or application can be invoked simultaneously.  Use this flag to indicate that multiple copies of the wrapper can be started simultaneously.  **Do not enable this option if the wrapper (or application) writes to the same file (e.g., a single log file), locks a unique resource, or does something else that would result in non-deterministic behavior if multiple copies of the wrapper or application are started simultaneously.**  If you use a shell script, also make sure that the script does not return before the application you're testing returns a result.  (In other words, **do not have the shell script start the application as a background process**; make sure the script terminates only when the application itself terminates.)
 
 ## Important tips for writing wrappers
 
-In some operating system environments, when you start the SBML Test Runner application by (e.g.) double-clicking its icon in your GUI file viewer, the Test Runner process will _not_ have the same environment as what you get in a terminal shell: it will instead have a very basic environment with different values for environment variables such as `PATH`.  Consequently, when the Test Runner invokes a wrapper as a subprocess, **the wrapper will execute in a different process environment than what it would have if run manually in a terminal shell**. 
+In some operating system environments, when you start the SBML Test Runner application by (e.g.) double-clicking its icon in your GUI file viewer, the Test Runner process will _not_ have the same environment as what you get in a terminal shell: it will instead have a basic environment with different values for environment variables such as `PATH`.  Consequently, when the Test Runner invokes a wrapper as a subprocess, **the wrapper will execute in a different process environment than what it would have if run manually in a terminal shell**. 
 
-If your application is completely self-contained, such as a statically-linked binary, then this may not matter.  On the other hand, if your wrapper or your application is something that requires things from the user's unique environment (for example, a Python script that loads packages the user has installed in their own Python library path), then it will likely fail to work as expected.
+If your application is entirely self-contained, such as a statically-linked binary, then this may not matter.  On the other hand, if your wrapper or your application is something that requires things from the user's unique environment (for example, a Python script that loads packages the user has installed in their own Python library path), then it will likely fail to work as expected.
 
-On Unix-like systems (macOS, Linux), one solution is to write a Bourne shell script that explicitly loads the user's normal initialization files before proceeding.  Here are the first few lines of such a script:
+On Unix-like systems (macOS, Linux), one solution is to write a Bourne shell script that explicitly loads the user's regular initialization files before proceeding.  Here are the first few lines of such a script:
 
 ```sh
 #!/bin/sh
@@ -116,4 +116,4 @@ The SBML Test Runner provides a way to see the output from running a wrapper.  I
 <img width="25%" src="https://github.com/sbmlteam/sbml-test-suite/blob/screenshots/dev/screenshots/high-res/view-process-output-menu-item.png">
 </p>
 
-To make use of this, the wrapper has to produce some diagnostic output in addition to doing the work of running the test case and saving the simulation output.  Typically, one proceeds by writing the wrapper in such a way that it accepts an optional debugging flag, such that if the wrapper is executed with the debugging option turned on, it prints some pertinent information (whatever that may be for a given wrapper) while it is running.  To pass the option to the wrapper to enable debugging, simply add the relevant command-line flag to the "Arguments to wrapper" field in the wrapper configuration panel (see above).  For example, suppose you write your wrapper to accept an optional `-d` flag on the command-line.  Then you might configure the wrapper's "Arguments to wrapper" field with the line `-d %d %n %o %l %v` instead of simply `%d %n %o %l %v`.
+To make use of this, the wrapper has to produce some diagnostic output in addition to doing the work of running the test case and saving the simulation output.  Typically, one proceeds by writing the wrapper in such a way that it accepts an optional debugging flag, such that if the wrapper is executed with the debugging option turned on, it prints some pertinent information (whatever that may be for a given wrapper) while it is running.  To pass the option to the wrapper to enable debugging, add the relevant command-line flag to the "Arguments to wrapper" field in the wrapper configuration panel (see above).  For example, suppose you write your wrapper to accept an optional `-d` flag on the command-line.  Then you might configure the wrapper's "Arguments to wrapper" field with the line `-d %d %n %o %l %v` instead of simply `%d %n %o %l %v`.
